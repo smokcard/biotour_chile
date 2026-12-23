@@ -232,3 +232,4 @@ motor), reordenar multimedia por arrastre (backend listo, UI basica).
 
 Ver `docs/qa/` para capturas y verificaciones, y `docs/INTEGRACION.md` para conectar el modulo
 de Reserva del otro grupo.
+# biotour_chile
