@@ -1,0 +1,979 @@
+// =====================================================================
+// Componentes del portal publico · estetica Liquid Glass
+// =====================================================================
+
+// --- Cabecera flotante de vidrio ---
+.bt-header {
+  position: sticky; top: 0; z-index: 1030;
+  padding-top: calc(.6rem + var(--bt-safe-top));
+  padding-bottom: .4rem;
+}
+.bt-header__barra {
+  background: var(--glass-bg-fuerte);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  backdrop-filter: blur(18px) saturate(180%);
+  border: 1px solid var(--glass-borde);
+  box-shadow: var(--glass-sombra), inset 0 1px 0 var(--glass-brillo);
+  border-radius: 1.4rem;
+}
+.bt-logo-img { height: auto; max-height: 2.6rem; width: auto; max-width: min(48vw, 220px); display: block; }
+.bt-logo { font-family: var(--bt-font-serif); font-weight: 700; color: var(--bt-verde-oscuro); letter-spacing: .5px; }
+.bt-logo span { color: var(--bt-verde); }
+.bt-nav .nav-link { color: var(--bt-verde-oscuro); font-weight: 500; border-radius: .8rem; transition: $transition-base; }
+.bt-nav .nav-link:hover, .bt-nav .nav-link.activo { color: var(--bt-verde); background: rgba(74,93,35,.1); }
+
+.boton-icono {
+  display: inline-grid; place-items: center;
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid var(--glass-borde); background: rgba(255,255,255,.6);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  color: var(--bt-verde-oscuro); transition: $transition-base;
+}
+.boton-icono:hover { background: var(--bt-verde); color: #fff; transform: translateY(-2px); box-shadow: var(--glow-verde); }
+
+// Contador del carrito (burbuja sobre el icono)
+.bt-cart-badge {
+  position: absolute; top: -3px; right: -3px;
+  min-width: 18px; height: 18px; padding: 0 4px; border-radius: 999px;
+  background: var(--bt-naranja); color: #fff;
+  font-size: .68rem; font-weight: 700; line-height: 18px; text-align: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
+}
+
+// --- Hero inmersivo ---
+// Sube a sangre por detras del header flotante (sin franja crema arriba).
+// --bt-hero-sube arranca con un valor aproximado y JS lo ajusta al alto real.
+.bt-hero {
+  --bt-hero-sube: calc(5.9rem + var(--bt-safe-top));
+  position: relative;
+  min-height: clamp(32rem, 76svh, 50rem);
+  margin-top: calc(-1 * var(--bt-hero-sube));
+  padding-top: var(--bt-hero-sube);
+  display: flex; align-items: flex-end;
+  color: #fff;
+  background: var(--grad-hero);
+  overflow: hidden;
+  border-radius: 0 0 2.5rem 2.5rem;
+}
+.bt-hero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; opacity: .9; }
+
+// Slider del hero (crossfade automatico, maximo 5 fotos)
+.bt-hero__slider { position: absolute; inset: 0; z-index: 0; }
+.bt-hero__slide {
+  position: absolute; inset: 0;
+  background-size: cover; background-position: center; background-repeat: no-repeat;
+  opacity: 0; transition: opacity 1.1s ease; will-change: opacity;
+  transform: scale(1.03);
+}
+.bt-hero__slide.is-activa { opacity: 1; animation: bt-hero-zoom 7s ease-out both; }
+@keyframes bt-hero-zoom { from { transform: scale(1.03); } to { transform: scale(1.1); } }
+@media (prefers-reduced-motion: reduce) {
+  .bt-hero__slide { transition: opacity .3s ease; }
+  .bt-hero__slide.is-activa { animation: none; }
+}
+.bt-hero__velo {
+  position: absolute; inset: 0; z-index: 1;
+  background:
+    radial-gradient(52rem 34rem at 16% 2%, rgba(131,141,44,.45), transparent 60%),
+    radial-gradient(40rem 30rem at 92% 6%, rgba(237,131,43,.45), transparent 58%),
+    linear-gradient(180deg, rgba(20,35,15,.12) 0%, rgba(20,35,15,.5) 62%, rgba(20,35,15,.84) 100%);
+}
+.bt-hero__contenido { position: relative; z-index: 2; width: 100%; padding-block: clamp(2rem, 5vw, 4.5rem); }
+.bt-hero h1 {
+  color: #fff; text-shadow: 0 4px 30px rgba(0,0,0,.4); letter-spacing: .5px;
+  font-size: clamp(2.6rem, 1.5rem + 6vw, 6rem); line-height: .95; text-transform: uppercase;
+}
+
+// Pestañas del hero (pills de vidrio). Envuelven en vez de cortarse en movil.
+.bt-tabs-hero { display: flex; flex-wrap: wrap; gap: .5rem; padding-bottom: .5rem; }
+.bt-tabs-hero .bt-tab {
+  white-space: nowrap;
+  background: rgba(255,255,255,.14); color: #fff; border: 1px solid rgba(255,255,255,.3);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border-radius: 999px; padding: .6rem 1.2rem; font-weight: 600; cursor: pointer; transition: $transition-base;
+}
+.bt-tabs-hero .bt-tab:hover { background: rgba(255,255,255,.26); }
+.bt-tabs-hero .bt-tab[aria-selected="true"] { background: #fff; color: var(--bt-verde-oscuro); box-shadow: 0 6px 20px rgba(0,0,0,.2); }
+
+// --- Buscador de vidrio ---
+.bt-buscador {
+  background: var(--glass-bg-fuerte);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--glass-borde);
+  border-radius: 1.6rem;
+  padding: clamp(.85rem, 1.5vw, 1.35rem);
+  box-shadow: 0 20px 50px rgba(20,35,15,.3), inset 0 1px 0 var(--glass-brillo);
+  color: var(--bt-gris-texto);
+}
+.bt-buscador .form-label { font-weight: 600; color: var(--bt-verde-oscuro); font-size: .85rem; margin-bottom: .2rem; }
+.bt-buscador .form-control, .bt-buscador .form-select { border-radius: .9rem; border-color: rgba(0,0,0,.08); background: rgba(255,255,255,.75); }
+// Los inputs nunca fuerzan desborde: pueden encogerse por debajo de su ancho intrinseco
+.bt-buscador .form-control, .bt-buscador .form-select,
+.offcanvas .form-control, .offcanvas .form-select { min-width: 0; }
+// Las rejillas de una columna dentro de hojas (offcanvas) pueden encoger bajo el
+// ancho del contenido (si no, un <select> largo ensancha la hoja y la desborda).
+.offcanvas .d-grid { grid-template-columns: minmax(0, 1fr); }
+// El menu lateral (offcanvas) de Bootstrap mide 400px fijos: en pantallas mas
+// angostas se limita al ancho de la pantalla para no desbordar.
+@media (max-width: 480px) {
+  .offcanvas-start, .offcanvas-end { --bs-offcanvas-width: min(88vw, 400px); }
+}
+.bt-buscador__movil { display: none; }
+@media (max-width: 767.98px) { .bt-buscador__campos { display: none; } .bt-buscador__movil { display: block; } }
+
+// --- Carrusel ---
+.bt-carrusel { position: relative; }
+.bt-carrusel__pista {
+  display: flex; gap: clamp(.75rem, 1.5vw, 1.25rem);
+  overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+  padding: .5rem .25rem 1rem; scroll-padding-left: .25rem;
+  scrollbar-width: none; -ms-overflow-style: none;
+}
+.bt-carrusel__pista::-webkit-scrollbar { display: none; }
+.bt-carrusel__pista > * { scroll-snap-align: start; flex: 0 0 auto; }
+.bt-carrusel__flecha {
+  position: absolute; top: 40%; transform: translateY(-50%); z-index: 3;
+  width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--glass-borde);
+  background: var(--glass-bg-fuerte); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  color: var(--bt-verde-oscuro); box-shadow: var(--glass-sombra);
+  display: none; place-items: center; cursor: pointer; transition: $transition-base;
+}
+.bt-carrusel__flecha:hover { background: var(--bt-verde); color: #fff; }
+@media (hover: hover) and (min-width: 768px) { .bt-carrusel:hover .bt-carrusel__flecha { display: grid; } }
+.bt-carrusel__flecha--prev { left: -10px; }
+.bt-carrusel__flecha--next { right: -10px; }
+
+// Chip de categoria (vidrio)
+.bt-chip-cat {
+  display: grid; place-items: center; gap: .5rem;
+  width: clamp(5.5rem, 10vw, 7.8rem); padding: 1.15rem .5rem;
+  background: var(--glass-bg); -webkit-backdrop-filter: blur(12px) saturate(160%); backdrop-filter: blur(12px) saturate(160%);
+  border: 1px solid var(--glass-borde); border-radius: 1.3rem;
+  color: var(--bt-verde-oscuro); text-align: center; font-weight: 600; font-size: .85rem;
+  box-shadow: inset 0 1px 0 var(--glass-brillo);
+  transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease, background .3s ease;
+}
+.bt-chip-cat:hover { transform: translateY(-5px); box-shadow: var(--glow-verde); background: var(--glass-bg-fuerte); }
+.bt-chip-cat svg { width: 30px; height: 30px; color: var(--bt-verde); }
+
+// Tarjeta de comuna
+.bt-comuna {
+  position: relative; display: block; width: clamp(14rem, 24vw, 20rem); aspect-ratio: 3/4;
+  border-radius: 1.6rem; overflow: hidden; color: #fff; box-shadow: var(--glass-sombra);
+  transition: transform .4s cubic-bezier(.2,.8,.2,1), box-shadow .4s ease;
+}
+.bt-comuna:hover { transform: translateY(-6px) scale(1.01); box-shadow: 0 24px 50px rgba(26,48,23,.3); }
+// Pagina /destinos: la misma tarjeta de comuna, pero ocupa el ancho de su columna (no carrusel).
+.bt-destinos .bt-comuna { width: 100%; }
+.bt-comuna img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.bt-comuna__velo { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(20,35,15,.45) 100%); }
+// Burbuja de vidrio (pill translucido) con el nombre de la comuna
+.bt-comuna__txt {
+  position: absolute; inset-inline: .7rem; bottom: .7rem; z-index: 2;
+  display: flex; align-items: center; gap: .5rem; padding: .55rem .95rem;
+  background: rgba(255, 255, 255, .16);
+  -webkit-backdrop-filter: blur(16px) saturate(170%); backdrop-filter: blur(16px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, .4); border-radius: 999px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, .28), inset 0 1px 0 rgba(255, 255, 255, .45);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, .35);
+}
+.bt-comuna__txt h3 { margin: 0 !important; line-height: 1.1; }
+.bt-comuna__txt svg { flex: 0 0 auto; }
+// Respaldo si el navegador no soporta backdrop-filter
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .bt-comuna__txt { background: rgba(26, 42, 22, .7); }
+}
+// Comunas: fila horizontal. Con pocas se estiran y llenan el ancho; con muchas
+// se desplazan hacia el LADO (scroll horizontal), nunca bajan a otra fila.
+.bt-comunas-carrusel { position: relative; }
+.bt-comunas-grilla {
+  display: flex; gap: 1.1rem; overflow-x: auto; padding-bottom: .5rem;
+  scroll-snap-type: x proximity; scroll-behavior: smooth;
+  scrollbar-width: none; -ms-overflow-style: none;
+}
+.bt-comunas-grilla::-webkit-scrollbar { display: none; }
+.bt-comunas-grilla .bt-comuna {
+  flex: 1 0 clamp(14rem, 20vw, 20rem); width: auto; aspect-ratio: 3 / 4;
+  scroll-snap-align: start;
+}
+@media (max-width: 575.98px) {
+  .bt-comunas-grilla .bt-comuna { flex: 0 0 72vw; border-radius: 1.1rem; }
+}
+// Flechas del carrusel de comunas (vidrio). Ocultas por defecto; aparecen solo
+// al pasar el mouse por encima y solo si hay desborde (igual que las categorias).
+.bt-comunas-flecha {
+  position: absolute; top: 50%; transform: translateY(-50%); z-index: 4;
+  width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--glass-borde);
+  background: var(--glass-bg-fuerte); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  color: var(--bt-verde-oscuro); box-shadow: var(--glass-sombra);
+  display: none; place-items: center; cursor: pointer; transition: $transition-base;
+}
+.bt-comunas-flecha:hover { background: var(--bt-verde); color: #fff; }
+.bt-comunas-flecha:disabled { opacity: .35; cursor: default; }
+.bt-comunas-flecha--prev { left: -8px; }
+.bt-comunas-flecha--next { right: -8px; }
+// Visibles solo al pasar el mouse sobre el carrusel (en pantallas con puntero).
+@media (hover: hover) and (min-width: 768px) {
+  .bt-comunas-carrusel:hover .bt-comunas-flecha:not([hidden]) { display: grid; }
+}
+@media (max-width: 575.98px) {
+  .bt-comunas-flecha { width: 40px; height: 40px; }
+  .bt-comunas-flecha--prev { left: 2px; }
+  .bt-comunas-flecha--next { right: 2px; }
+}
+// Cabecera (hero) de los listados; con foto cuando la comuna la tiene
+.bt-listado-hero {
+  color: #fff; display: flex; align-items: flex-end;
+  padding-block: clamp(2rem, 5vw, 3.5rem); min-height: clamp(9rem, 20vw, 15rem);
+  border-radius: 0 0 2rem 2rem;
+}
+.bt-listado-hero h1 { text-shadow: 0 2px 14px rgba(0, 0, 0, .45); }
+.bt-comuna--proximamente { filter: grayscale(.45) brightness(.85); }
+.bt-badge-proximamente {
+  position: absolute; top: .8rem; right: .8rem; z-index: 3;
+  background: var(--glass-dark-bg); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  color: #fff; font-size: .7rem; font-weight: 700; padding: .3rem .7rem; border-radius: 999px;
+  letter-spacing: .5px; border: 1px solid rgba(255,255,255,.3);
+}
+
+// --- Tarjeta de oferta (vidrio) ---
+.bt-oferta {
+  background: var(--glass-bg-fuerte);
+  -webkit-backdrop-filter: blur(16px) saturate(160%); backdrop-filter: blur(16px) saturate(160%);
+  border-radius: 1.5rem; overflow: hidden;
+  border: 1px solid var(--glass-borde);
+  box-shadow: 0 8px 30px rgba(26,48,23,.1), inset 0 1px 0 var(--glass-brillo);
+  transition: transform .4s cubic-bezier(.2,.8,.2,1), box-shadow .4s ease;
+  display: flex; flex-direction: column; height: 100%;
+}
+.bt-oferta:hover { transform: translateY(-6px); box-shadow: 0 24px 50px rgba(26,48,23,.22); }
+.bt-oferta__media { position: relative; aspect-ratio: 4/3; background: var(--bt-crema-oscuro); overflow: hidden; }
+.bt-oferta__media img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+.bt-oferta:hover .bt-oferta__media img { transform: scale(1.06); }
+
+// Miniatura difuminada + candado
+.bt-oferta__bloqueada {
+  position: absolute; inset: 0; display: grid; place-items: center; text-align: center;
+  color: #fff; padding: 1rem;
+  background: linear-gradient(160deg, rgba(31,61,30,.35), rgba(27,107,122,.5));
+  -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+}
+.bt-oferta__bloqueada small { display: block; margin-top: .45rem; font-weight: 600; }
+.bt-oferta__candado { width: 36px; height: 36px; }
+
+.bt-oferta__cuerpo { padding: 1.05rem 1.15rem 1.25rem; display: flex; flex-direction: column; gap: .4rem; flex: 1; }
+.bt-oferta__titulo { font-family: var(--bt-font-serif); font-size: 1.1rem; color: var(--bt-verde-oscuro); margin: 0; letter-spacing: -.01em; }
+.bt-oferta__meta { color: var(--bt-gris-suave); font-size: .85rem; display: flex; align-items: center; gap: .3rem; }
+.bt-oferta__precio { margin-top: auto; font-weight: 700; color: var(--bt-verde-oscuro); font-size: 1.05rem; }
+.bt-oferta__precio small { font-weight: 500; color: var(--bt-gris-suave); }
+
+.bt-badge-oferta {
+  background: var(--glass-dark-bg); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  color: #fff; font-weight: 700; font-size: .72rem; padding: .3rem .7rem; border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.3);
+}
+// Badge "No disponible" (gris) sobre la tarjeta
+.bt-badge-nodisp {
+  background: rgba(70, 70, 70, .85); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  color: #fff; font-weight: 700; font-size: .72rem; padding: .3rem .7rem; border-radius: 999px;
+  display: inline-flex; align-items: center; gap: .3rem;
+}
+.bt-estrellas { color: var(--bt-dorado); font-weight: 700; font-size: .85rem; }
+
+// Boton corazon
+.bt-fav {
+  position: absolute; top: .7rem; right: .7rem; z-index: 2;
+  width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--glass-borde);
+  background: var(--glass-bg-fuerte); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  color: var(--bt-verde-oscuro); display: grid; place-items: center; cursor: pointer; transition: $transition-base;
+}
+.bt-fav:hover { background: #fff; transform: scale(1.1); box-shadow: var(--glow-verde); }
+.bt-fav[aria-pressed="true"] { color: #d6453a; }
+.bt-fav[aria-pressed="true"] svg { fill: currentColor; }
+
+// --- Skeleton ---
+.bt-skeleton { background: linear-gradient(90deg, rgba(233,228,214,.6) 25%, rgba(241,237,225,.8) 37%, rgba(233,228,214,.6) 63%); background-size: 400% 100%; animation: bt-skeleton 1.4s ease infinite; border-radius: .6rem; }
+@keyframes bt-skeleton { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
+@media (prefers-reduced-motion: reduce) { .bt-skeleton { animation: none; } }
+
+// --- Chips de filtro ---
+.chip {
+  display: inline-flex; align-items: center; gap: .4rem;
+  background: var(--glass-bg); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-borde); color: var(--bt-verde-oscuro);
+  border-radius: 999px; padding: .45rem 1rem; font-weight: 600; font-size: .85rem; cursor: pointer; transition: $transition-base;
+}
+.chip:hover { background: var(--glass-bg-fuerte); }
+.chip.activo { background: var(--bt-verde); color: #fff; border-color: var(--bt-verde); box-shadow: var(--glow-verde); }
+
+// --- Boton flotante WhatsApp ---
+.bt-whatsapp {
+  position: fixed; right: 1rem; z-index: 1040; bottom: calc(1rem + var(--bt-safe-bottom));
+  width: 58px; height: 58px; border-radius: 50%;
+  background: linear-gradient(135deg, #25d366, #128c7e); color: #fff; display: grid; place-items: center;
+  box-shadow: 0 10px 30px rgba(18,140,126,.5); font-size: 1.5rem; transition: $transition-base;
+}
+.bt-whatsapp:hover { color: #fff; transform: scale(1.08) translateY(-2px); }
+
+// --- Pie de pagina ---
+.bt-footer { position: relative; background: linear-gradient(160deg, #4d6d48, #34502a); color: #e4ecd6; padding-block: clamp(2.5rem,4vw,4rem); margin-top: clamp(2rem,5vw,4rem); border-radius: 2.5rem 2.5rem 0 0; overflow: hidden; }
+.bt-footer::before { content:""; position:absolute; inset:0; background: radial-gradient(40rem 20rem at 90% -20%, rgba(154,196,79,.18), transparent 60%); pointer-events:none; }
+.bt-footer a { color: #d8e0cb; text-decoration: none; }
+.bt-footer a:hover { color: #fff; }
+.bt-footer h2 { color: #fff; font-family: var(--bt-font-serif); }
+
+// Botones de marca
+.btn-biotour { background: var(--grad-marca); border: none; color: #fff; font-weight: 600; border-radius: .9rem; box-shadow: 0 6px 20px rgba(74,93,35,.35); transition: $transition-base; }
+.btn-biotour:hover { color: #fff; transform: translateY(-2px); box-shadow: var(--glow-verde); filter: brightness(1.06); }
+.btn-outline-biotour { border: 1.5px solid var(--bt-verde); color: var(--bt-verde-oscuro); font-weight: 600; border-radius: .9rem; background: rgba(255,255,255,.5); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: $transition-base; }
+.btn-outline-biotour:hover { background: var(--bt-verde); color: #fff; border-color: var(--bt-verde); }
+
+// Boton de ACENTO (naranjo amanecer) para llamadas a la accion destacadas
+.btn-acento {
+  background: var(--grad-amanecer); border: none; color: #fff; font-weight: 700;
+  border-radius: .9rem; box-shadow: 0 8px 22px rgba(231,88,56,.4); transition: $transition-base;
+}
+.btn-acento:hover { color: #fff; transform: translateY(-2px); filter: brightness(1.06); box-shadow: 0 12px 30px rgba(231,88,56,.5); }
+
+// Titulos (Oswald): un respiro de interletrado para que luzcan mejor
+h1, h2, h3, .h1, .h2, .h3, .bt-hero h1 { letter-spacing: .4px; }
+
+// Titulo de seccion con acento de color bajo el texto
+.bt-titulo-acento { position: relative; display: inline-block; }
+.bt-titulo-acento::after {
+  content: ""; position: absolute; left: 0; bottom: -.35rem; height: .28rem; width: 2.6rem;
+  border-radius: 999px; background: var(--grad-amanecer);
+}
+
+// Banner de cookies (vidrio)
+.bt-cookies {
+  position: fixed; left: 1rem; right: 1rem; z-index: 1050; bottom: calc(1rem + var(--bt-safe-bottom));
+  background: var(--glass-bg-fuerte); -webkit-backdrop-filter: blur(18px) saturate(180%); backdrop-filter: blur(18px) saturate(180%);
+  border: 1px solid var(--glass-borde); border-radius: 1.3rem; box-shadow: var(--glass-sombra); padding: 1rem 1.25rem;
+}
+@media (min-width: 768px) { .bt-cookies { max-width: 34rem; left: auto; } }
+
+// Paneles de superficie reutilizables
+.bt-panel {
+  background: var(--glass-bg-fuerte); -webkit-backdrop-filter: blur(16px) saturate(160%); backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid var(--glass-borde); border-radius: 1.5rem; box-shadow: var(--glass-sombra), inset 0 1px 0 var(--glass-brillo);
+  padding: clamp(1.1rem, 2vw, 1.75rem);
+}
+
+// =====================================================================
+// Aviso destacado (notificacion llamativa del portal, descartable)
+// =====================================================================
+.bt-aviso {
+  position: relative; z-index: 5;
+  background: var(--grad-amanecer, linear-gradient(120deg, #ed832b, #e75838));
+  color: #fff;
+  box-shadow: 0 8px 26px rgba(231, 88, 56, .28);
+  animation: bt-aviso-entra .5s ease both;
+}
+.bt-aviso__fila { position: relative; display: flex; align-items: center; justify-content: center; gap: .6rem; padding: .7rem 3rem; text-align: center; }
+.bt-aviso__icono {
+  flex: 0 0 auto; width: 2.1rem; height: 2.1rem; display: grid; place-items: center;
+  background: rgba(255,255,255,.22); border-radius: .75rem;
+  svg { width: 20px; height: 20px; }
+  animation: bt-aviso-pulso 2.6s ease-in-out infinite;
+}
+.bt-aviso__texto { font-size: .98rem; line-height: 1.35; flex: 0 1 auto; }
+.bt-aviso__codigo {
+  display: inline-block; font-weight: 700; letter-spacing: .04em;
+  background: rgba(255,255,255,.2); border: 1px dashed rgba(255,255,255,.75);
+  padding: .05rem .5rem; border-radius: .5rem; margin: 0 .15rem;
+}
+.bt-aviso__enlace { color: #fff; font-weight: 700; text-decoration: underline; white-space: nowrap; }
+.bt-aviso__enlace:hover { color: #fff; opacity: .9; }
+.bt-aviso__cerrar {
+  position: absolute; right: .55rem; top: 50%; transform: translateY(-50%);
+  flex: 0 0 auto; background: rgba(255,255,255,.2); border: 0; color: #fff; cursor: pointer;
+  width: 1.85rem; height: 1.85rem; border-radius: 50%; display: grid; place-items: center;
+  transition: background .2s ease, transform .2s ease;
+  svg { width: 16px; height: 16px; }
+}
+.bt-aviso__cerrar:hover { background: rgba(255,255,255,.38); transform: translateY(-50%) scale(1.08); }
+@keyframes bt-aviso-entra { from { transform: translateY(-100%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@keyframes bt-aviso-pulso { 0%,100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+@media (prefers-reduced-motion: reduce) {
+  .bt-aviso, .bt-aviso__icono { animation: none; }
+}
+@media (max-width: 575.98px) {
+  .bt-aviso__texto { font-size: .9rem; }
+  .bt-aviso__enlace { display: block; margin-top: .2rem; }
+}
+
+// =====================================================================
+// Planes de beneficios (membresias)
+// =====================================================================
+.bt-plan {
+  position: relative; padding: clamp(1.4rem, 2.5vw, 2rem); display: flex; flex-direction: column;
+  transition: $transition-base;
+}
+.bt-plan:hover { transform: translateY(-5px); box-shadow: var(--glass-sombra), var(--glow-verde); }
+.bt-plan--destacado {
+  border: 1.5px solid var(--bt-verde);
+  box-shadow: var(--glass-sombra), var(--glow-verde);
+}
+.bt-plan__insignia {
+  position: absolute; top: -.8rem; left: 50%; transform: translateX(-50%);
+  background: var(--grad-marca); color: #fff; font-size: .78rem; font-weight: 700;
+  padding: .3rem .9rem; border-radius: 999px; box-shadow: 0 6px 18px rgba(77,109,72,.4); white-space: nowrap;
+}
+.bt-plan__precio { display: flex; align-items: baseline; gap: .3rem; }
+.bt-plan__monto { font-size: clamp(1.8rem, 4vw, 2.4rem); font-weight: 700; color: var(--bt-verde-oscuro); line-height: 1; }
+.bt-plan__periodo { color: var(--bt-gris-suave); font-size: .95rem; }
+.bt-plan__lista { list-style: none; padding: 0; margin: .5rem 0 0; display: grid; gap: .6rem; }
+.bt-plan__lista li { display: flex; align-items: flex-start; gap: .55rem; font-size: .96rem; }
+.bt-plan__lista svg { width: 18px; height: 18px; flex: 0 0 auto; margin-top: 2px; color: var(--bt-verde); }
+
+// =========================================================================
+// Tarjetas de planes estilo "lamina BioTour" (referencia de Catalina):
+// pestaña PLAN N, cabecera con degradado por color, beneficios con iconos,
+// boton de precio grande y silueta de montañas al pie.
+// =========================================================================
+.bt-planc {
+  --pc: #2b8a9e; --pc-d: #17606e; --pc-bg: #e4f2f4;
+  position: relative; display: flex; flex-direction: column;
+  padding-top: .8rem; transition: $transition-base;
+}
+.bt-planc--teal  { --pc: #2b8a9e; --pc-d: #17606e; --pc-bg: #e4f2f4; }
+.bt-planc--verde { --pc: #6f902b; --pc-d: #51691c; --pc-bg: #eef3dd; }
+.bt-planc--azul  { --pc: #2a528f; --pc-d: #17315a; --pc-bg: #e6eef8; }
+
+// Marco general (recorta cabecera y montañas, lleva el borde del plan)
+.bt-planc__marco {
+  flex: 1 1 auto; display: flex; flex-direction: column; overflow: hidden;
+  background: #fff; border: 2px solid var(--pc); border-radius: 1.3rem;
+  box-shadow: 0 14px 34px rgba(26,48,23,.12); transition: $transition-base;
+}
+.bt-planc:hover { transform: translateY(-6px); }
+.bt-planc:hover .bt-planc__marco { box-shadow: 0 24px 54px rgba(26,48,23,.2); }
+.bt-planc--destacado .bt-planc__marco { border-width: 3px; box-shadow: 0 18px 42px rgba(26,48,23,.2); }
+
+// Pestaña "Plan N": montada sobre el borde superior (mitad afuera / mitad adentro)
+.bt-planc__tab {
+  position: absolute; top: 0; left: 50%; transform: translateX(-50%); z-index: 4;
+  background: #fff; color: var(--pc-d); border: 2px solid var(--pc);
+  font-family: var(--bt-font-titulo); font-weight: 700; text-transform: uppercase;
+  letter-spacing: .06em; font-size: .92rem;
+  padding: .22rem 1.2rem; border-radius: 999px; box-shadow: 0 5px 14px rgba(26,48,23,.2);
+}
+
+// Cabecera de color con degradado (llega al borde superior del marco)
+.bt-planc__head {
+  background: linear-gradient(135deg, var(--pc), var(--pc-d));
+  color: #fff; text-align: center; padding: 1.75rem 1.1rem 1.05rem;
+  border-radius: 0 0 1.5rem 1.5rem / 0 0 2.1rem 2.1rem;
+}
+.bt-planc__titulo {
+  font-family: var(--bt-font-titulo); font-weight: 700; color: #fff;
+  font-size: clamp(1.3rem, 1.8vw, 1.55rem); line-height: 1.1; margin: 0;
+}
+.bt-planc__raya {
+  display: block; width: 46px; height: 3px; border-radius: 999px;
+  background: rgba(255,255,255,.75); margin: .45rem auto .6rem;
+}
+.bt-planc__desc { font-size: .88rem; margin: 0; opacity: .95; }
+
+// Cuerpo blanco con beneficios
+.bt-planc__body { display: flex; flex-direction: column; flex: 1 1 auto; padding: 1rem 1.1rem 3.4rem; }
+.bt-planc__lista { list-style: none; padding: 0; margin: 0; display: grid; gap: .1rem; }
+.bt-planc__lista li {
+  display: flex; align-items: flex-start; gap: .65rem;
+  padding: .55rem 0; border-bottom: 1px solid var(--bt-crema-oscuro);
+}
+.bt-planc__lista li:last-child { border-bottom: 0; }
+.bt-planc__ico {
+  flex: 0 0 auto; display: grid; place-items: center; width: 36px; height: 36px;
+  border-radius: .6rem; background: var(--pc-bg); color: var(--pc);
+}
+.bt-planc__ico svg { width: 19px; height: 19px; }
+.bt-planc__texto { display: flex; flex-direction: column; gap: .05rem; font-size: .88rem; }
+.bt-planc__texto b { color: var(--bt-verde-oscuro); font-size: .93rem; }
+.bt-planc__texto span { color: var(--bt-gris-suave); line-height: 1.3; }
+
+// Boton/pastilla de precio
+.bt-planc__cta { margin-top: auto; padding-top: 1rem; }
+.bt-planc__cta form { margin: 0; }
+.bt-planc__precio {
+  display: flex; align-items: center; justify-content: center; gap: .6rem; width: 100%;
+  background: linear-gradient(135deg, var(--pc), var(--pc-d)); color: #fff;
+  border: 0; border-radius: 999px; padding: .6rem 1rem; cursor: pointer;
+  box-shadow: 0 8px 20px rgba(23,48,66,.26); text-decoration: none;
+  transition: $transition-base;
+}
+.bt-planc__precio:hover { filter: brightness(1.06); transform: translateY(-2px); color: #fff; }
+.bt-planc__precio-txt { display: flex; flex-direction: column; align-items: center; line-height: 1; }
+.bt-planc__monto { font-family: var(--bt-font-titulo); font-weight: 700; font-size: clamp(1.45rem, 2.2vw, 1.7rem); }
+.bt-planc__precio small { text-transform: uppercase; letter-spacing: .08em; font-size: .66rem; opacity: .9; margin-top: .22rem; }
+.bt-planc__precio--conversa { gap: .7rem; }
+.bt-planc__precio--conversa .fa-whatsapp { font-size: 1.6rem; }
+.bt-planc__precio--conversa .bt-planc__monto { font-size: clamp(1.25rem, 1.9vw, 1.5rem); }
+.bt-planc__precio--actual { background: var(--bt-crema-oscuro); color: var(--bt-verde-oscuro); box-shadow: none; cursor: default; }
+.bt-planc__precio--actual:hover { filter: none; transform: none; color: var(--bt-verde-oscuro); }
+
+// Silueta de montañas al pie
+.bt-planc__montes { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 54px; display: block; }
+.bt-planc__montes .m3   { fill: var(--pc); opacity: .18; }
+.bt-planc__montes .m2   { fill: var(--pc); opacity: .55; }
+.bt-planc__montes .m1   { fill: var(--pc-d); opacity: .9; }
+.bt-planc__montes .snow { fill: #fff; opacity: .95; }
+.bt-planc__montes .pino { fill: var(--pc-d); }
+
+// Chips de interes (seleccion multiple en Mi cuenta)
+.bt-chip-check {
+  cursor: pointer; user-select: none;
+  padding: .4rem .9rem; border-radius: 999px; font-size: .92rem; font-weight: 600;
+  border: 1.5px solid var(--bt-crema-oscuro); background: #fff; color: var(--bt-gris-texto);
+  transition: $transition-base;
+}
+.bt-chip-check:hover { border-color: var(--bt-verde); }
+.bt-chip-check--on {
+  background: var(--bt-verde); border-color: var(--bt-verde); color: #fff;
+  box-shadow: 0 4px 14px rgba(77,109,72,.3);
+}
+
+// Etiqueta/pill de categoria (verde suave) para cabeceras y accesos
+.bt-chip {
+  display: inline-flex; align-items: center; gap: .35rem;
+  padding: .28rem .8rem; border-radius: 999px;
+  font-size: .82rem; font-weight: 700; letter-spacing: .02em;
+  background: rgba(77,109,72,.12); color: var(--bt-verde-nativo);
+  border: 1px solid rgba(77,109,72,.22);
+}
+
+// Tablas de los documentos legales (politicas de cancelacion, rangos, plazos)
+.bt-tabla-legal {
+  border: 1px solid var(--bt-crema-oscuro); border-radius: .8rem; overflow: hidden;
+  background: #fff; margin-bottom: 1rem;
+}
+.bt-tabla-legal thead th {
+  background: var(--bt-verde-nativo); color: #fff; font-weight: 600;
+  border-bottom: 0; white-space: nowrap;
+}
+.bt-tabla-legal td, .bt-tabla-legal th { padding: .55rem .9rem; vertical-align: middle; }
+.bt-tabla-legal tbody tr:nth-child(odd) { background: var(--bt-crema); }
+
+// Badge de categoria de calificacion (rangos T&C) y "Nuevo en BioTour"
+.bt-rango {
+  display: inline-block; padding: .1rem .55rem; border-radius: 999px;
+  font-size: .72rem; font-weight: 700; letter-spacing: .02em; vertical-align: 1px;
+  background: rgba(77,109,72,.12); color: var(--bt-verde-nativo);
+}
+.bt-rango--nuevo       { background: rgba(58,130,153,.14); color: var(--bt-teal); }
+.bt-rango--excelente   { background: rgba(77,109,72,.16);  color: var(--bt-verde-nativo); }
+.bt-rango--muy-bueno   { background: rgba(131,141,44,.16); color: var(--bt-verde-claro); }
+.bt-rango--bueno       { background: rgba(215,204,99,.22); color: #8a7e14; }
+.bt-rango--regular     { background: rgba(237,131,43,.16); color: var(--bt-naranja); }
+.bt-rango--deficiente  { background: rgba(190,60,45,.14);  color: #b3402e; }
+
+// Politica de cancelacion en la ficha
+.bt-politica {
+  border: 1px solid var(--bt-crema-oscuro); border-radius: 1rem; padding: 1rem 1.15rem; background: #fff;
+}
+.bt-politica__tramos { display: grid; gap: .3rem; margin: .6rem 0 0; }
+.bt-politica__tramo {
+  display: flex; justify-content: space-between; gap: 1rem;
+  padding: .3rem 0; border-bottom: 1px dashed rgba(77,109,72,.18); font-size: .92rem;
+}
+.bt-politica__tramo:last-child { border-bottom: 0; }
+.bt-politica__tramo b { color: var(--bt-verde-nativo); }
+
+// Aviso de compromiso con la calidad (alta de pyme)
+.bt-aviso-calidad {
+  border: 1px solid rgba(77,109,72,.25); border-radius: 1rem;
+  background: linear-gradient(180deg, rgba(77,109,72,.06), rgba(215,204,99,.08));
+  padding: 1.15rem 1.25rem;
+}
+.bt-aviso-calidad .bt-estandar {
+  display: flex; align-items: center; gap: .6rem;
+  padding: .4rem 0; border-bottom: 1px dashed rgba(77,109,72,.2);
+}
+.bt-aviso-calidad .bt-estandar:last-child { border-bottom: 0; }
+.bt-aviso-calidad .bt-estandar b { min-width: 7.5rem; color: var(--bt-verde-nativo); }
+
+// Cabecera de color para "Mi cuenta" (viajero)
+.bt-cuenta-hero {
+  background: var(--grad-marca); color: #fff;
+  border-radius: 1.5rem; padding: clamp(1.3rem, 3vw, 2rem);
+  display: flex; align-items: center; gap: 1.1rem; position: relative; overflow: hidden;
+  box-shadow: var(--glass-sombra);
+}
+.bt-cuenta-hero::after {
+  content: ""; position: absolute; right: -3rem; top: -3rem; width: 10rem; height: 10rem;
+  border-radius: 50%; background: rgba(255,255,255,.12);
+}
+.bt-cuenta-hero__avatar {
+  flex: 0 0 auto; width: 3.4rem; height: 3.4rem; border-radius: 50%;
+  display: grid; place-items: center; background: rgba(255,255,255,.2);
+  font-family: var(--bt-font-titulo); font-weight: 700; font-size: 1.4rem; color: #fff;
+  position: relative;
+}
+.bt-cuenta-hero h1 { color: #fff; margin: 0; }
+.bt-cuenta-hero .bt-cuenta-hero__sub { color: rgba(255,255,255,.9); margin: 0; }
+
+// Boton "volver arriba" (flotante, sobre el de WhatsApp)
+.bt-arriba {
+  position: fixed; right: 1rem; z-index: 1035;
+  bottom: calc(5.4rem + var(--bt-safe-bottom));
+  width: 3rem; height: 3rem; border-radius: 50%; border: none; cursor: pointer;
+  display: grid; place-items: center; color: #fff; background: var(--grad-marca);
+  box-shadow: 0 8px 22px rgba(26,48,23,.35); transition: $transition-base;
+}
+.bt-arriba:hover { transform: translateY(-3px); box-shadow: var(--glow-verde); filter: brightness(1.06); }
+.bt-arriba svg { width: 20px; height: 20px; }
+@media (max-width: 575.98px) { .bt-arriba { width: 2.7rem; height: 2.7rem; bottom: calc(5rem + var(--bt-safe-bottom)); } }
+
+// Mensajeria (burbujas de chat)
+.bt-chat { display: flex; flex-direction: column; gap: .6rem; }
+.bt-chat__msg {
+  max-width: 78%; padding: .6rem .85rem; border-radius: 1rem; background: #fff;
+  border: 1px solid var(--bt-crema-oscuro); box-shadow: 0 2px 8px rgba(26,48,23,.06);
+}
+.bt-chat__msg--mio { align-self: flex-end; background: var(--grad-marca); color: #fff; border: none; }
+.bt-chat__msg--mio a { color: #fff; text-decoration: underline; }
+.bt-chat__meta { font-size: .72rem; opacity: .75; margin-top: .25rem; }
+.bt-chat__autor { font-size: .78rem; font-weight: 700; margin-bottom: .1rem; }
+.bt-conv {
+  display: flex; align-items: center; justify-content: space-between; gap: .75rem;
+  padding: .75rem .9rem; border-radius: .9rem; background: #fff; border: 1px solid var(--bt-crema-oscuro);
+  text-decoration: none; color: inherit; transition: $transition-base;
+}
+.bt-conv:hover { border-color: var(--bt-verde); transform: translateY(-2px); box-shadow: var(--box-shadow); }
+.bt-conv__badge {
+  flex: 0 0 auto; min-width: 1.4rem; height: 1.4rem; padding: 0 .4rem; border-radius: 999px;
+  background: var(--bt-naranja); color: #fff; font-size: .75rem; font-weight: 700;
+  display: inline-grid; place-items: center;
+}
+
+// =====================================================================
+// Panel de la PYME · diseno simple y grande (para personas mayores)
+// =====================================================================
+.pyme-body { font-size: 1.1rem; min-height: 100svh; display: flex; flex-direction: column; }
+.pyme-main { flex: 1 0 auto; padding-block: clamp(1rem, 2.5vw, 2rem); }
+
+// Cabecera
+.pyme-cab {
+  position: sticky; top: 0; z-index: 1030;
+  background: var(--glass-bg-fuerte); -webkit-backdrop-filter: blur(16px) saturate(170%); backdrop-filter: blur(16px) saturate(170%);
+  border-bottom: 1px solid var(--glass-borde); padding: .7rem 0;
+}
+.pyme-cab__fila { display: flex; align-items: center; gap: 1rem; max-width: 980px; margin: 0 auto; padding: 0 1rem; }
+.pyme-cab__nombre { font-weight: 700; color: var(--bt-verde-oscuro); font-size: 1.1rem; }
+.pyme-btn-salir { font-weight: 700; padding: .5rem 1rem; border-width: 2px; }
+.pyme-btn-salir svg { width: 20px; height: 20px; }
+
+// Navegacion de botones grandes
+.pyme-nav {
+  display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center;
+  max-width: 980px; margin: 1rem auto 0; padding: 0 1rem;
+}
+.pyme-nav__item {
+  position: relative; display: inline-flex; align-items: center; gap: .6rem;
+  padding: .8rem 1.4rem; border-radius: 1rem; font-weight: 700; font-size: 1.05rem;
+  text-decoration: none; color: var(--bt-verde-oscuro);
+  background: #fff; border: 2px solid var(--bt-crema-oscuro); min-height: 56px;
+  transition: $transition-base;
+}
+.pyme-nav__item svg { width: 24px; height: 24px; }
+.pyme-nav__item:hover { border-color: var(--bt-verde); color: var(--bt-verde-oscuro); transform: translateY(-2px); }
+.pyme-nav__item--activo { background: var(--grad-marca); color: #fff; border-color: transparent; box-shadow: var(--glow-verde); }
+.pyme-nav__item--activo:hover { color: #fff; }
+.pyme-nav__badge {
+  position: absolute; top: -.4rem; right: -.4rem; min-width: 1.6rem; height: 1.6rem; padding: 0 .4rem;
+  background: var(--bt-naranja); color: #fff; border-radius: 999px; font-size: .85rem; font-weight: 700;
+  display: inline-grid; place-items: center; box-shadow: 0 2px 8px rgba(237,131,43,.5);
+}
+
+// Accesos directos (tarjetas grandes y claras)
+.pyme-accesos { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; }
+.pyme-acceso {
+  display: flex; align-items: center; gap: 1rem; text-decoration: none;
+  padding: 1.3rem 1.4rem; border-radius: 1.4rem; background: #fff;
+  border: 2px solid var(--bt-crema-oscuro); color: var(--bt-verde-oscuro);
+  box-shadow: var(--box-shadow); transition: $transition-base; min-height: 96px;
+}
+.pyme-acceso:hover { transform: translateY(-4px); border-color: var(--bt-verde); box-shadow: var(--box-shadow-lg); color: var(--bt-verde-oscuro); }
+.pyme-acceso__icono {
+  flex: 0 0 auto; width: 3.6rem; height: 3.6rem; border-radius: 1rem; display: grid; place-items: center;
+  background: var(--grad-marca); color: #fff;
+}
+.pyme-acceso__icono svg { width: 28px; height: 28px; }
+.pyme-acceso--destacado { background: var(--grad-marca); color: #fff; border-color: transparent; }
+.pyme-acceso--destacado:hover { color: #fff; }
+.pyme-acceso--destacado .pyme-acceso__icono { background: rgba(255,255,255,.22); }
+.pyme-acceso__titulo { font-weight: 700; font-size: 1.15rem; line-height: 1.15; }
+.pyme-acceso__sub { font-size: .92rem; opacity: .85; }
+.pyme-acceso__badge { margin-left: auto; background: var(--bt-naranja); color: #fff; border-radius: 999px; padding: .1rem .6rem; font-weight: 700; font-size: .9rem; }
+
+// Pie de ayuda
+.pyme-pie { flex: 0 0 auto; background: var(--bt-crema); border-top: 1px solid var(--bt-crema-oscuro); padding: 1.5rem 0; margin-top: 2rem; }
+.pyme-pie .btn-lg { font-weight: 700; }
+
+// Botones grandes dentro del panel de pyme
+.pyme-body .btn { font-weight: 600; }
+.pyme-body .form-control, .pyme-body .form-select { font-size: 1.05rem; padding: .6rem .8rem; }
+.pyme-body .form-label { font-weight: 600; font-size: 1.02rem; }
+
+// =====================================================================
+// RESPONSIVE EXTREMO: que nada se rompa ni se recorte desde ~100px de ancho.
+// Objetivo: sin scroll horizontal, el menu (hamburguesa) siempre alcanzable,
+// botones flotantes mas chicos y pestañas/buscador que envuelven.
+// =====================================================================
+@media (max-width: 575.98px) {
+  // Header: menos relleno y botones un poco mas chicos para que quepa el menu
+  .bt-header__barra { padding-left: .6rem !important; padding-right: .6rem !important; gap: .5rem !important; }
+  .bt-header .boton-icono { width: 42px; height: 42px; }
+  // Botones flotantes mas chicos y pegados a la esquina (tapan menos contenido)
+  .ac-fab { width: 48px; height: 48px; left: .55rem; bottom: calc(.55rem + var(--bt-safe-bottom)); }
+  .ac-fab svg { width: 22px; height: 22px; }
+  .bt-whatsapp { width: 48px; height: 48px; right: .55rem; bottom: calc(.55rem + var(--bt-safe-bottom)); font-size: 1.3rem; }
+  .bt-arriba { bottom: calc(4.4rem + var(--bt-safe-bottom)); right: .55rem; }
+  // El banner de cookies se eleva por encima de los flotantes (no los tapa)
+  .bt-cookies { bottom: calc(4.6rem + var(--bt-safe-bottom)); }
+}
+// Contenedor con menos relleno lateral para aprovechar el ancho diminuto
+@media (max-width: 420px) {
+  .bt-contenedor { max-width: 100%; padding-inline: clamp(.6rem, 3vw, 1rem); }
+}
+@media (max-width: 360px) {
+  .bt-tabs-hero .bt-tab { padding: .5rem .85rem; font-size: .9rem; white-space: normal; max-width: 100%; overflow-wrap: break-word; }
+  // El titulo del hero baja de tamaño y puede cortar palabra para no recortarse
+  .bt-hero h1 { font-size: clamp(1.7rem, 11vw, 3rem); overflow-wrap: break-word; }
+}
+@media (max-width: 300px) {
+  .bt-contenedor { padding-inline: .4rem; }
+  // En la hoja de busqueda, las fechas se apilan (no caben lado a lado)
+  #hojaBuscar .row > [class*="col-"] { flex: 0 0 100%; max-width: 100%; }
+  .bt-header__barra { padding-left: .3rem !important; padding-right: .3rem !important; gap: .3rem !important; }
+  // En este rango diminuto se relaja el area tactil para que el menu quepa
+  .bt-header .boton-icono { width: 36px; height: 36px; min-width: 36px; min-height: 36px; }
+  .bt-logo-img { max-width: 44vw; }
+  .ac-fab, .bt-whatsapp { width: 42px; height: 42px; }
+}
+// En pantallas diminutas el selector de idioma queda solo dentro del menu
+@media (max-width: 239.98px) {
+  .bt-header .bt-idioma-top { display: none; }
+}
+
+// ===================== Autenticacion (split-screen) =====================
+.bt-auth { display: flex; min-height: 100vh; min-height: 100svh; }
+.bt-auth__visual {
+  position: relative; flex: 1 1 50%; background-size: cover; background-position: center;
+  display: flex; align-items: flex-end; color: #fff; padding: clamp(2rem, 4vw, 3.5rem);
+}
+.bt-auth__velo { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,35,15,.2) 0%, rgba(20,35,15,.72) 100%); }
+.bt-auth__texto { position: relative; z-index: 1; text-shadow: 0 2px 18px rgba(0,0,0,.4); }
+.bt-auth__texto .acento-script { color: var(--bt-verde-lima); }
+.bt-auth__form {
+  flex: 1 1 50%; display: flex; align-items: flex-start; justify-content: center;
+  padding: clamp(1.5rem, 4vw, 3rem); background: var(--bt-crema);
+  max-height: 100vh; max-height: 100svh; overflow-y: auto;
+}
+// margin-block:auto centra cuando sobra espacio y, si el formulario es mas alto
+// que la pantalla, se alinea arriba (el logo nunca se corta) y hace scroll.
+.bt-auth__contenido { width: 100%; max-width: 440px; margin-block: auto; }
+// Fade de entrada del formulario (respaldo para navegadores sin View Transitions).
+@supports not (view-transition-name: none) {
+  .bt-auth__contenido { animation: bt-auth-in .45s cubic-bezier(.2,.8,.2,1) both; }
+}
+@keyframes bt-auth-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .bt-auth__contenido { animation: none; } }
+.bt-auth__o { display: flex; align-items: center; gap: .75rem; color: #8a8a7e; font-size: .82rem; }
+.bt-auth__o::before, .bt-auth__o::after { content: ""; height: 1px; flex: 1 1 auto; background: rgba(0, 0, 0, .12); }
+@media (max-width: 860px) {
+  .bt-auth { flex-direction: column; min-height: 100svh; }
+  .bt-auth__visual { flex: 0 0 auto; min-height: 28vh; }
+  .bt-auth__form { flex: 1 1 auto; max-height: none; overflow: visible; }
+}
+
+// Boton de Facebook (login social)
+.btn-facebook { background: #1877f2; border: 1.5px solid #1877f2; color: #fff; font-weight: 600; border-radius: .9rem; transition: $transition-base; }
+.btn-facebook:hover { background: #0f66d9; border-color: #0f66d9; color: #fff; }
+
+// Boton favorito (corazon) sobre las tarjetas de oferta
+.bt-fav {
+    position: absolute;
+    top: .6rem;
+    right: .6rem;
+    z-index: 3;
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .92);
+    color: #c0392b;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .22);
+    transition: transform .12s ease, background .15s ease, color .15s ease;
+
+    i, svg { width: 19px; height: 19px; }
+
+    &:hover { transform: scale(1.1); }
+    &.is-fav { background: #c0392b; color: #fff; }
+    &.is-fav svg { fill: currentColor; }
+}
+
+// Boton "Comparar" sobre las tarjetas de oferta (esquina superior izquierda)
+.bt-cmp {
+    position: absolute;
+    top: .6rem;
+    left: .6rem;
+    z-index: 3;
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .92);
+    color: #4a5d23;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .22);
+    transition: transform .12s ease, background .15s ease, color .15s ease;
+
+    i, svg { width: 17px; height: 17px; }
+
+    &:hover { transform: scale(1.1); }
+    &.is-cmp { background: #4a5d23; color: #fff; }
+}
+
+// Barra flotante del comparador
+.bt-cmp-barra {
+    position: fixed;
+    left: 50%;
+    bottom: 1.1rem;
+    transform: translateX(-50%) translateY(140%);
+    z-index: 1040;
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    background: #2b3a1f;
+    color: #f6f4e4;
+    padding: .55rem .8rem;
+    border-radius: 999px;
+    box-shadow: 0 8px 26px rgba(0, 0, 0, .3);
+    transition: transform .25s ease;
+    max-width: calc(100% - 2rem);
+
+    &.visible { transform: translateX(-50%) translateY(0); }
+    .bt-cmp-txt { font-weight: 600; font-size: .9rem; white-space: nowrap; }
+}
+
+// =====================================================================
+// Dialogo de confirmacion propio (reemplaza window.confirm)
+// Markup lo genera public/assets/js/confirmar.js
+// =====================================================================
+.bt-dialogo-fondo {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem;
+    background: rgba(26, 40, 28, .48);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    transition: opacity .18s ease;
+
+    &.visible { opacity: 1; }
+}
+
+.bt-dialogo {
+    width: 100%;
+    max-width: 24rem;
+    background: var(--bt-blanco, #fff);
+    border: 1px solid rgba(77, 109, 72, .18);
+    border-radius: 20px;
+    box-shadow: 0 24px 60px rgba(26, 40, 28, .28);
+    padding: 1.6rem 1.5rem 1.35rem;
+    text-align: center;
+    transform: translateY(12px) scale(.96);
+    opacity: 0;
+    transition: transform .2s cubic-bezier(.2, .8, .2, 1), opacity .2s ease;
+
+    .bt-dialogo-fondo.visible & { transform: translateY(0) scale(1); opacity: 1; }
+
+    &__icono {
+        width: 54px;
+        height: 54px;
+        margin: 0 auto .9rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        color: var(--bt-verde, #4d6d48);
+        background: rgba(77, 109, 72, .12);
+
+        svg { width: 28px; height: 28px; }
+    }
+
+    &__titulo {
+        font-family: var(--bt-font-titulo, inherit);
+        font-size: 1.22rem;
+        font-weight: 700;
+        color: var(--bt-verde-oscuro, #2f4d2b);
+        margin: 0 0 .4rem;
+    }
+
+    &__mensaje {
+        font-size: .96rem;
+        line-height: 1.5;
+        color: var(--bt-gris-texto, #51605a);
+        margin: 0 0 1.35rem;
+    }
+
+    &__acciones {
+        display: flex;
+        gap: .6rem;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    &__btn {
+        flex: 1 1 0;
+        min-width: 7rem;
+        padding: .64rem 1rem;
+        border-radius: 999px;
+        border: 1px solid transparent;
+        font-weight: 600;
+        font-size: .95rem;
+        cursor: pointer;
+        transition: filter .15s ease, background .15s ease, transform .05s ease;
+
+        &:active { transform: translateY(1px); }
+        &:focus-visible { outline: 3px solid rgba(61, 126, 146, .45); outline-offset: 2px; }
+    }
+
+    &__btn--cancelar {
+        background: #fff;
+        border-color: rgba(77, 109, 72, .3);
+        color: var(--bt-verde-oscuro, #2f4d2b);
+
+        &:hover { background: rgba(77, 109, 72, .07); }
+    }
+
+    &__btn--ok {
+        background: var(--grad-marca, #4d6d48);
+        color: #fff;
+
+        &:hover { filter: brightness(1.06); }
+    }
+
+    // Variante destructiva
+    &--peligro {
+        .bt-dialogo__icono { color: #b42318; background: rgba(180, 35, 24, .12); }
+        .bt-dialogo__btn--ok { background: #b42318; }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bt-dialogo-fondo, .bt-dialogo { transition: opacity .01s linear; }
+    .bt-dialogo { transform: none; }
+}

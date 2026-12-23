@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Paisaje de la Region del Biobio">
+  <defs>
+    <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a5a7a"/>
+      <stop offset=".55" stop-color="#6d8a74"/>
+      <stop offset="1" stop-color="#2f4a2b"/>
+    </linearGradient>
+    <linearGradient id="m1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4a6a52"/><stop offset="1" stop-color="#2d4530"/>
+    </linearGradient>
+    <linearGradient id="m2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#355a42"/><stop offset="1" stop-color="#21381f"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#cielo)"/>
+  <circle cx="1240" cy="210" r="90" fill="#f6f3ec" opacity=".85"/>
+  <path d="M0 520 L260 300 L430 470 L560 360 L760 560 L900 420 L1080 600 L1600 420 L1600 900 L0 900 Z" fill="url(#m2)"/>
+  <path d="M220 320 L300 410 L250 470 L170 390 Z" fill="#f6f3ec" opacity=".9"/>
+  <path d="M520 400 L600 500 L540 560 L470 480 Z" fill="#f6f3ec" opacity=".8"/>
+  <path d="M0 640 L300 520 L560 660 L820 560 L1120 700 L1600 560 L1600 900 L0 900 Z" fill="url(#m1)"/>
+  <path d="M0 760 q400 -70 800 10 q400 70 800 -10 L1600 900 L0 900 Z" fill="#20351a"/>
+  <g fill="#1b2f16" opacity=".9">
+    <path d="M360 740 l16 -46 16 46 z"/><path d="M372 740 l14 -60 14 60 z"/>
+    <path d="M1180 760 l18 -52 18 52 z"/><path d="M1196 760 l14 -64 14 64 z"/>
+  </g>
+</svg>

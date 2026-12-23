@@ -1,0 +1,85 @@
+// =====================================================================
+// Tokens de marca BioTour — brandboard oficial (Agencia Maun).
+// Paleta natural del Biobio: verdes nativos, naranjo amanecer, cielo,
+// terracota y luz de amanecer. Conecta con la naturaleza, para todas las edades.
+// =====================================================================
+
+// --- Paleta oficial ---
+$bt-verde:            #4d6d48; // VERDE NATIVO/BOSQUE: botones y acentos (primary)
+$bt-verde-oscuro:     #3d5730; // verde (titulos / texto fuerte) — aclarado (pedido del profesor)
+$bt-verde-bosque:     #34502a; // tarjetas oscuras — aclarado
+$bt-verde-musgo:      #212c02; // VERDE MUSGO: tono mas profundo
+$bt-verde-pastizal:   #d7cc63; // VERDE PASTIZAL: destacados sobre oscuro
+$bt-verde-lima:       #d7cc63; // palabra destacada "Biobio" (alias pastizal)
+$bt-verde-claro:      #838d2c; // verde nativo claro (acento)
+$bt-crema:            #f6f4e4; // LUZ DE AMANECER (suavizada): fondo de superficie
+$bt-crema-oscuro:     #e9e4ce; // bordes suaves sobre crema
+$bt-dorado:           #c08a2d; // acento calido (script)
+$bt-teal:             #3d7e92; // CIELO (profundizado para contraste): acento secundario
+$bt-cielo:            #7bacca; // CIELO claro (brandboard)
+$bt-tierra:           #6b372c; // CAFE TERRACOTA OSCURO
+$bt-naranja:          #ed832b; // NARANJO AMANECER: insignias
+$bt-amanecer:         #e75838; // naranjo-rojo amanecer: CTA calido
+$bt-blanco:           #ffffff;
+$bt-gris-texto:       #414c35; // texto base — aclarado (manteniendo contraste AA)
+$bt-gris-suave:       #5a6149; // >= 4.5:1 sobre blanco/crema (accesibilidad)
+
+// Bootstrap: sobrescribe variables ANTES de importar bootstrap
+$primary:   $bt-verde;
+$secondary: $bt-teal;
+$success:   #3f7d3a;
+$warning:   $bt-naranja;
+$danger:    #b4432e;
+$info:      $bt-teal;
+$light:     $bt-crema;
+$dark:      $bt-verde-oscuro;
+$body-color: $bt-gris-texto;
+$body-bg:    $bt-crema;
+
+// Tipografia OFICIAL (brandboard Agencia Maun):
+//  - CUERPOS: Quicksand (redondeada, amable, para todas las edades).
+//  - TITULOS: Oswald, condensada (sustituto libre de "Roc Grotesk Compressed", comercial).
+// Fallbacks robustos si faltan las fuentes autoalojadas.
+$font-family-sans-serif: "Quicksand", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$font-family-titulo:     "Oswald", "Quicksand", system-ui, sans-serif;
+$font-family-serif:      $font-family-titulo;
+$font-family-script:     "Caveat", "Segoe Script", cursive;
+$font-family-base:       $font-family-sans-serif;
+$headings-font-family:   $font-family-titulo;
+$headings-color:         $bt-verde-oscuro;
+$headings-font-weight:   600;
+
+// Formas
+$border-radius:     1rem;
+$border-radius-sm:  .75rem;
+$border-radius-lg:  1.5rem;
+$border-radius-xl:  1.5rem;
+$border-radius-2xl: 1.75rem;
+
+// Sombras suaves
+$box-shadow-sm: 0 1px 3px rgba(31, 61, 30, .08);
+$box-shadow:    0 6px 20px rgba(31, 61, 30, .10);
+$box-shadow-lg: 0 16px 40px rgba(31, 61, 30, .14);
+
+// Transiciones
+$transition-base: all .2s ease;
+
+// Breakpoints extra (xxxl escritorio grande/TV FHD, tv QHD/4K)
+$grid-breakpoints: (
+  xs: 0, sm: 576px, md: 768px, lg: 992px, xl: 1200px, xxl: 1400px,
+  xxxl: 1920px, tv: 2560px
+);
+$container-max-widths: (
+  sm: 540px, md: 720px, lg: 960px, xl: 1140px, xxl: 1320px,
+  xxxl: 1680px, tv: 2200px
+);
+
+// Enlaces
+$link-color: $bt-verde;
+$link-decoration: none;
+$link-hover-color: $bt-verde-oscuro;
+
+// Foco accesible (anillo grande)
+$focus-ring-width: 3px;
+$focus-ring-color: rgba($bt-verde, .55);
+$focus-ring-opacity: 1;

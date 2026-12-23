@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /cuenta
+Disallow: /emprendedor
+Disallow: /carrito
+Disallow: /api/
+
+Sitemap: https://biotour.bastidev.cl/sitemap.xml

@@ -1,0 +1,90 @@
+// =====================================================================
+// Widget de accesibilidad (local, sin librerias externas)
+// Agrandar/achicar letra, alto contraste, fuente legible, resaltar enlaces,
+// reducir movimiento y lector por voz (Web Speech API nativa).
+// =====================================================================
+
+// Boton flotante
+.ac-fab {
+  position: fixed; left: 1rem; bottom: calc(1rem + var(--bt-safe-bottom)); z-index: 1060;
+  width: 56px; height: 56px; border-radius: 50%; border: 1px solid var(--glass-borde);
+  background: var(--grad-marca); color: #fff; display: grid; place-items: center; cursor: pointer;
+  box-shadow: 0 10px 30px rgba(74,93,35,.45); transition: transform .25s ease;
+}
+.ac-fab:hover { transform: scale(1.08); }
+.ac-fab svg { width: 26px; height: 26px; }
+
+// Panel
+.ac-panel {
+  position: fixed; left: 1rem; bottom: calc(5rem + var(--bt-safe-bottom)); z-index: 1061;
+  width: min(92vw, 20rem); padding: 1rem;
+  background: var(--glass-bg-fuerte); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--glass-borde); border-radius: 1.3rem; box-shadow: var(--glass-sombra);
+  display: none;
+}
+.ac-panel.abierto { display: block; animation: ac-sube .25s ease both; }
+@keyframes ac-sube { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.ac-panel h2 { font-size: 1rem; color: var(--bt-verde-oscuro); margin: 0 0 .25rem; }
+.ac-panel .ac-grupo { display: grid; grid-template-columns: repeat(3, 1fr); gap: .4rem; margin-top: .6rem; }
+.ac-btn {
+  border: 1px solid var(--glass-borde); background: rgba(255,255,255,.7); color: var(--bt-verde-oscuro);
+  border-radius: .7rem; padding: .55rem .4rem; font-weight: 600; font-size: .8rem; cursor: pointer;
+  display: grid; place-items: center; gap: .2rem; min-height: 44px; transition: background .2s ease;
+}
+.ac-btn:hover { background: #fff; }
+.ac-btn[aria-pressed="true"] { background: var(--bt-verde); color: #fff; border-color: var(--bt-verde); }
+.ac-btn svg { width: 18px; height: 18px; }
+.ac-reset { grid-column: 1 / -1; background: transparent; }
+
+// --------- Modo ALTO CONTRASTE ---------
+body.ac-contraste {
+  background: #000 !important;
+}
+body.ac-contraste::before { display: none !important; }
+body.ac-contraste,
+body.ac-contraste p,
+body.ac-contraste span,
+body.ac-contraste li,
+body.ac-contraste .text-muted,
+body.ac-contraste .bt-oferta__meta,
+body.ac-contraste small { color: #fff !important; }
+body.ac-contraste h1, body.ac-contraste h2, body.ac-contraste h3,
+body.ac-contraste h4, body.ac-contraste h5, body.ac-contraste .bt-oferta__titulo { color: #ff0 !important; }
+body.ac-contraste a { color: #4df3ff !important; text-decoration: underline !important; }
+body.ac-contraste .glass, body.ac-contraste .glass-fuerte, body.ac-contraste .glass-dark,
+body.ac-contraste .bt-panel, body.ac-contraste .bt-oferta, body.ac-contraste .bt-buscador,
+body.ac-contraste .bt-header__barra, body.ac-contraste .admin__panel, body.ac-contraste .kpi,
+body.ac-contraste .ac-panel, body.ac-contraste .chip, body.ac-contraste .bt-chip-cat,
+body.ac-contraste .card, body.ac-contraste .alert {
+  background: #000 !important; border: 2px solid #fff !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important; box-shadow: none !important;
+  color: #fff !important;
+}
+body.ac-contraste .btn, body.ac-contraste .ac-btn, body.ac-contraste .btn-biotour, body.ac-contraste .btn-outline-biotour {
+  background: #ff0 !important; color: #000 !important; border: 2px solid #fff !important; filter: none !important;
+}
+body.ac-contraste :focus-visible { outline: 3px solid #ff0 !important; outline-offset: 2px; }
+body.ac-contraste .bt-hero, body.ac-contraste .bt-footer { background: #000 !important; }
+body.ac-contraste img { filter: contrast(1.1); }
+
+// --------- Fuente LEGIBLE ---------
+body.ac-legible, body.ac-legible * {
+  font-family: Verdana, Tahoma, "Segoe UI", system-ui, sans-serif !important;
+  letter-spacing: .02em !important; line-height: 1.7 !important;
+}
+body.ac-legible .acento-script { font-family: Verdana, sans-serif !important; }
+
+// --------- Resaltar ENLACES ---------
+body.ac-enlaces a:not(.btn):not(.boton-icono):not(.bt-logo) {
+  text-decoration: underline !important; text-underline-offset: 3px; font-weight: 700 !important;
+  background: rgba(242,160,61,.22); border-radius: .25rem; padding: 0 .15rem;
+}
+
+// --------- Reducir MOVIMIENTO (forzado) ---------
+body.ac-sinmov *, body.ac-sinmov *::before, body.ac-sinmov *::after {
+  animation-duration: .001ms !important; animation-iteration-count: 1 !important;
+  transition-duration: .001ms !important; scroll-behavior: auto !important;
+}
+
+// Elemento actualmente leido por el lector de voz
+.ac-leyendo { outline: 3px dashed var(--bt-dorado) !important; outline-offset: 3px; }

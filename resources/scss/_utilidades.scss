@@ -1,0 +1,80 @@
+// =====================================================================
+// Utilidades responsivas propias (incluye xxxl y tv) y helpers.
+// =====================================================================
+
+:root {
+  // Exponer tokens como CSS custom props (--bt-*)
+  --bt-verde: #{$bt-verde};
+  --bt-verde-nativo: #{$bt-verde}; // alias: "verde nativo" = verde de marca
+  --bt-verde-oscuro: #{$bt-verde-oscuro};
+  --bt-verde-bosque: #{$bt-verde-bosque};
+  --bt-verde-lima: #{$bt-verde-lima};
+  --bt-crema: #{$bt-crema};
+  --bt-crema-oscuro: #{$bt-crema-oscuro};
+  --bt-dorado: #{$bt-dorado};
+  --bt-teal: #{$bt-teal};
+  --bt-tierra: #{$bt-tierra};
+  --bt-naranja: #{$bt-naranja};
+  --bt-amanecer: #{$bt-amanecer};
+  --bt-cielo: #{$bt-cielo};
+  --bt-verde-musgo: #{$bt-verde-musgo};
+  --bt-verde-claro: #{$bt-verde-claro};
+  --bt-verde-pastizal: #{$bt-verde-pastizal};
+  --bt-blanco: #{$bt-blanco};
+  --bt-gris-texto: #{$bt-gris-texto};
+  --bt-gris-suave: #{$bt-gris-suave};
+  --bt-font-serif: #{$font-family-serif};
+  --bt-font-titulo: #{$font-family-titulo};
+  --bt-font-sans: #{$font-family-sans-serif};
+  --bt-font-script: #{$font-family-script};
+  --bt-safe-top: env(safe-area-inset-top, 0px);
+  --bt-safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+// Contenedor global del sitio
+.bt-contenedor {
+  width: 100%;
+  max-width: min(92vw, 1800px);
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 2vw, 2rem);
+}
+@media (min-width: 2560px) {
+  .bt-contenedor { max-width: 3000px; }
+}
+
+// Secciones
+.bt-seccion { padding-block: clamp(2.5rem, 4vw, 5rem); }
+.bt-seccion-sm { padding-block: clamp(1.5rem, 3vw, 3rem); }
+
+// Grilla fluida de tarjetas (1 movil -> 5-6 TV)
+.bt-grilla {
+  display: grid;
+  gap: clamp(1rem, 1.5vw, 1.75rem);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+}
+@media (min-width: 1920px) { .bt-grilla { grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); } }
+
+// Fondos de superficie
+.bg-crema { background: var(--bt-crema) !important; }
+.bg-verde { background: var(--bt-verde) !important; color: #fff; }
+.bg-verde-oscuro { background: var(--bt-verde-oscuro) !important; color: #fff; }
+.text-verde { color: var(--bt-verde) !important; }
+.text-verde-oscuro { color: var(--bt-verde-oscuro) !important; }
+
+// Utilidad de recorte de texto a N lineas
+.lineas-2, .lineas-3 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.lineas-2 { -webkit-line-clamp: 2; }
+.lineas-3 { -webkit-line-clamp: 3; }
+
+// Oculto accesible
+.visualmente-oculto {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0);
+  white-space: nowrap; border: 0;
+}

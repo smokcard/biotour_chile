@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="BioTour · Discover Travel Experience">
+  <rect width="400" height="400" rx="56" fill="#6f8a1e"/>
+  <g fill="#ffffff" font-family="'Arial Black','Segoe UI',system-ui,sans-serif" font-weight="900">
+    <text x="200" y="175" text-anchor="middle" font-size="118" letter-spacing="2">BI</text>
+    <!-- La "O" con montaña dentro -->
+    <circle cx="300" cy="138" r="42" fill="none" stroke="#ffffff" stroke-width="20"/>
+    <path d="M276 150 L293 120 L301 133 L309 118 L324 150 Z" fill="#ffffff"/>
+    <text x="200" y="300" text-anchor="middle" font-size="118" letter-spacing="2">TOUR</text>
+  </g>
+  <text x="200" y="345" text-anchor="middle" fill="#ffffff" font-family="system-ui,sans-serif" font-size="24" font-weight="600" letter-spacing="1">Discover • Travel • Experience</text>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 380" role="img" aria-label="BioTour · Discover Travel Experience" fill="none">
+  <style>
+    .wm { font-family: "Baloo 2","Fredoka","Arial Rounded MT Bold","Arial Black",system-ui,sans-serif; font-weight: 800; fill: #2f4a2b; }
+  </style>
+  <text x="18" y="150" class="wm" font-size="150" letter-spacing="-2">BI</text>
+  <rect x="300" y="48" width="118" height="118" rx="40" fill="none" stroke="#2f4a2b" stroke-width="26"/>
+  <path d="M322 136 L345 96 L358 115 L370 92 L396 136 Z" fill="#2f4a2b"/>
+  <circle cx="358" cy="92" r="5" fill="#2f4a2b"/>
+  <text x="230" y="300" text-anchor="middle" class="wm" font-size="150" letter-spacing="-2">TOUR</text>
+  <text x="230" y="352" text-anchor="middle" fill="#6f8a1e" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="27" font-weight="600" letter-spacing="2">Discover • Travel • Experience</text>
+</svg>

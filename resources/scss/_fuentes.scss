@@ -1,0 +1,48 @@
+// =====================================================================
+// Fuentes autoalojadas (sin llamar a Google en tiempo de ejecucion).
+// Los archivos .woff2 se descargan con `node scripts/descargar-fuentes.mjs`
+// y quedan en public/assets/fonts/. Si faltan, los fallbacks del stack
+// mantienen el sitio legible (ver docs/TODO.md B.2).
+// =====================================================================
+
+// Quicksand: tipografia OFICIAL de BioTour para CUERPOS. Brandboard Agencia Maun.
+@font-face {
+  font-family: "Quicksand";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("../fonts/quicksand-variable.woff2") format("woff2");
+}
+
+// Oswald: condensada para TITULOS (sustituto libre de Roc Grotesk Compressed).
+@font-face {
+  font-family: "Oswald";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("../fonts/oswald-variable.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../fonts/inter-variable.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Fraunces";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../fonts/fraunces-variable.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Caveat";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../fonts/caveat-variable.woff2") format("woff2");
+}

@@ -1,0 +1,108 @@
+// =====================================================================
+// Liquid Glass · sistema de superficies de vidrio, fondo mesh y resplandores
+// Estetica moderna (glassmorphism con profundidad, borde especular y vibrancy)
+// manteniendo marca verde/blanco y contraste AA.
+// =====================================================================
+
+:root {
+  // Vidrio (claro)
+  --glass-bg: rgba(255, 255, 255, .62);
+  --glass-bg-fuerte: rgba(255, 255, 255, .82);
+  --glass-borde: rgba(255, 255, 255, .55);
+  --glass-brillo: rgba(255, 255, 255, .9);
+  --glass-sombra: 0 10px 40px rgba(26, 48, 23, .16);
+  --glass-blur: 18px;
+
+  // Vidrio oscuro (sobre hero / zonas de color)
+  --glass-dark-bg: rgba(26, 42, 22, .42);
+  --glass-dark-borde: rgba(255, 255, 255, .22);
+
+  // Resplandor de acento
+  --glow-verde: 0 8px 30px rgba(77, 109, 72, .45);
+  --glow-teal: 0 8px 30px rgba(61, 126, 146, .4);
+
+  // Gradientes de marca (paleta natural oficial: verde nativo -> verde claro -> cielo)
+  --grad-marca: linear-gradient(135deg, #4d6d48 0%, #3d5a38 45%, #3d7e92 100%);
+  // Degradado del hero del home: bosque -> verde vivo -> lago -> cielo (mas profundo
+  // y con mas pasos que --grad-marca; solo para el fondo del hero).
+  --grad-hero: linear-gradient(140deg, #2f4d2b 0%, #3d6d48 28%, #3f7f78 64%, #3d7e92 100%);
+  --grad-lima: linear-gradient(135deg, #d7cc63, #838d2c);
+  --grad-amanecer: linear-gradient(120deg, #ed832b, #e75838);
+  --grad-superficie: linear-gradient(160deg, #f6f4e4 0%, #eef3e2 55%, #e4f0ee 100%);
+}
+
+// Superficie de vidrio base
+.glass {
+  position: relative;
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(170%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(170%);
+  border: 1px solid var(--glass-borde);
+  box-shadow: var(--glass-sombra), inset 0 1px 0 var(--glass-brillo);
+  border-radius: 1.5rem;
+}
+.glass-fuerte { background: var(--glass-bg-fuerte); }
+
+// Borde especular superior (reflejo de luz tipo "liquid glass")
+.glass::before {
+  content: "";
+  position: absolute; inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(180deg, rgba(255,255,255,.85), rgba(255,255,255,0) 40%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  pointer-events: none;
+}
+
+// Vidrio oscuro (texto blanco encima)
+.glass-dark {
+  background: var(--glass-dark-bg);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid var(--glass-dark-borde);
+  box-shadow: 0 10px 40px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.25);
+  border-radius: 1.5rem;
+  color: #fff;
+}
+
+// Fallback si el navegador no soporta backdrop-filter (texto siempre legible)
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass { background: rgba(255,255,255,.92); }
+  .glass-dark { background: rgba(26,42,22,.9); }
+}
+
+// --- Fondo mesh luminoso (detras de todo el contenido) ---
+body {
+  background: var(--grad-superficie);
+  background-attachment: fixed;
+}
+body::before {
+  content: "";
+  position: fixed; inset: 0; z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(42rem 42rem at 8% -6%, rgba(131, 141, 44, .34), transparent 60%),
+    radial-gradient(38rem 38rem at 100% 2%, rgba(123, 172, 202, .32), transparent 58%),
+    radial-gradient(34rem 34rem at 50% 108%, rgba(77, 109, 72, .32), transparent 60%),
+    radial-gradient(28rem 28rem at 88% 72%, rgba(237, 131, 43, .18), transparent 55%);
+  animation: bt-mesh 22s ease-in-out infinite alternate;
+}
+@keyframes bt-mesh {
+  0%   { transform: translate3d(0,0,0) scale(1); }
+  100% { transform: translate3d(0,-2%,0) scale(1.06); }
+}
+@media (prefers-reduced-motion: reduce) {
+  body::before { animation: none; }
+}
+
+// Gradiente de marca utilitario
+.bg-marca { background: var(--grad-marca); color: #fff; }
+.texto-gradiente {
+  background: linear-gradient(120deg, #4d6d48, #3d7e92);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+// Resplandor en hover para elementos interactivos
+.glow-hover { transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease; }
+.glow-hover:hover { transform: translateY(-4px); box-shadow: var(--glow-verde); }

@@ -1,0 +1,12 @@
+# Normaliza finales de linea en texto; evita avisos CRLF en Windows.
+* text=auto eol=lf
+
+# Binarios: nunca convertir
+*.woff2 binary
+*.ttf   binary
+*.jpg   binary
+*.jpeg  binary
+*.png   binary
+*.webp  binary
+*.mp4   binary
+*.ico   binary

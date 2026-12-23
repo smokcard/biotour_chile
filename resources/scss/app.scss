@@ -1,0 +1,22 @@
+// =====================================================================
+// BioTour · hoja de estilos principal
+// Compila con: npm run build:css  (salida: public/assets/css/app.css)
+// =====================================================================
+
+// 1) Funciones de Bootstrap (para poder usar sus helpers en los tokens)
+@import "bootstrap/scss/functions";
+
+// 2) Nuestros tokens de marca (sobrescriben variables de Bootstrap con !default)
+@import "tokens";
+
+// 3) Bootstrap completo (usa nuestras variables)
+@import "bootstrap/scss/bootstrap";
+
+// 4) Capas propias
+@import "fuentes";
+@import "base";
+@import "utilidades";
+@import "glass";      // sistema Liquid Glass (despues de base: su fondo prevalece)
+@import "componentes";
+@import "admin";
+@import "accesibilidad";

@@ -1,0 +1,120 @@
+// =====================================================================
+// Base: tipografia fluida, scrollbar personalizado, foco, reduced-motion,
+// safe-area para moviles modernos.
+// =====================================================================
+
+// Tipografia raiz fluida: se mantiene ~16px hasta ~1900px (1080p se ve a tamano
+// normal) y recien escala para TV (2560 ~19px, 3840 ~26px). El factor --bt-escala
+// lo ajusta el widget de accesibilidad (agrandar/achicar letra).
+html {
+  --bt-escala: 1;
+  font-size: calc(clamp(16px, 0.5vw + 6.5px, 30px) * var(--bt-escala));
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip; // evita scroll horizontal por offcanvas fijos (no rompe sticky)
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+body {
+  min-height: 100svh;
+  background: var(--bt-crema);
+  color: var(--bt-gris-texto);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip; // nunca scroll horizontal accidental
+}
+
+// Titulos con escala fluida
+h1, .h1 { font-size: clamp(1.9rem, 1.2rem + 2.4vw, 3.4rem); line-height: 1.08; }
+h2, .h2 { font-size: clamp(1.5rem, 1rem + 1.6vw, 2.4rem); line-height: 1.15; }
+h3, .h3 { font-size: clamp(1.2rem, .95rem + 1vw, 1.7rem); }
+
+p { max-width: 75ch; } // lineas no larguisimas
+.texto-largo { max-width: 68ch; }
+
+img, video { max-width: 100%; height: auto; }
+
+// --- Acento manuscrito ("El turismo se vive en la Region del Biobio") ---
+.acento-script {
+  font-family: var(--bt-font-script);
+  font-weight: 600;
+  color: var(--bt-dorado);
+  line-height: 1;
+}
+
+// Palabra destacada "Biobio"
+.destacado-lima { color: var(--bt-verde-lima); }
+
+// --- Foco visible y grande (teclado / control remoto de TV) ---
+:focus-visible {
+  outline: 3px solid var(--bt-verde);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.btn:focus-visible,
+.form-control:focus-visible,
+.form-select:focus-visible {
+  box-shadow: 0 0 0 .25rem rgba(74, 93, 35, .4);
+}
+
+// Enlace "saltar al contenido" (accesibilidad)
+.saltar-contenido {
+  position: absolute;
+  left: .5rem; top: -4rem;
+  z-index: 2000;
+  background: var(--bt-verde);
+  color: #fff;
+  padding: .6rem 1rem;
+  border-radius: .6rem;
+  transition: top .2s ease;
+}
+.saltar-contenido:focus { top: .5rem; color: #fff; }
+
+// --- Scrollbar personalizado (global + zonas con scroll interno) ---
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--bt-verde) var(--bt-crema-oscuro);
+}
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--bt-crema-oscuro); border-radius: 10px; }
+::-webkit-scrollbar-thumb {
+  background: var(--bt-verde);
+  border-radius: 10px;
+  border: 2px solid var(--bt-crema-oscuro);
+}
+::-webkit-scrollbar-thumb:hover { background: var(--bt-verde-oscuro); }
+
+// En moviles tactiles dejar scroll nativo del documento
+@media (pointer: coarse) {
+  html, body { scrollbar-width: auto; }
+}
+
+// --- Microinteracciones (respetando reduced-motion) ---
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+// Animacion de entrada suave
+.aparece {
+  animation: bt-aparece .4s ease both;
+}
+@keyframes bt-aparece {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: none; }
+}
+
+// Objetivos tactiles >= 44px en punteros gruesos
+@media (pointer: coarse) {
+  .btn, .nav-link, a.chip, .boton-icono, .form-control, .form-select {
+    min-height: 44px;
+  }
+  .boton-icono { min-width: 44px; }
+}
